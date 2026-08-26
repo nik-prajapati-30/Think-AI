@@ -1,0 +1,129 @@
+.sidebar {
+    /* background-color: #171717; */
+    background-color: #000;
+    color: #b4b4b4;
+    height: 100vh;
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #323232;
+}
+
+
+button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.fa-solid {
+    font-size: 18px;
+    opacity : 0.5;
+    margin-right: 5px;
+}
+
+.fa-solid:hover {
+    opacity : 1;
+}
+
+button .sidebar-title {
+    font-size: 20px;
+    font-weight: 550;
+    color: #ececec;
+}
+
+button img {
+    margin-left: 10px;
+    margin-right: -120px;
+}
+
+.logo {
+    height: 25px;
+    width: 25px;
+    background-color: #000;
+    object-fit: cover;
+}
+
+button span {
+    font-size: 20px;
+}
+
+/* button:hover {
+    background-color: rgba(180, 180, 180, 0.05);
+} */
+
+.history {
+    margin: 10px;
+    padding: 10px;
+    height: 100%;
+}
+
+.history li {
+    list-style-type: none;
+    cursor: pointer;
+    padding: 2px 5px;
+    margin-bottom: 0.3rem;
+    font-size: 14px;
+    border: solid 10px transparent;
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+.thread-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.history li:hover {
+    background-color: rgba(180, 180, 180, 0.05);
+    border-radius: 10px;
+}
+
+.history li i {
+    flex-shrink: 0;
+    margin-left: 12px;
+}
+
+.sign {
+    padding: 10px;
+    margin: 10px;
+    font-size: 14px;
+    text-align: center;
+    border-top: solid 0.25px rgba(255, 255, 255, 0.5);
+}
+
+.fa-trash {
+    opacity: 0;
+    margin-left:12px;
+    flex-shrink: 0;
+}
+
+.history li:hover .fa-trash {
+    opacity: 1;
+    color : #fff;
+}
+
+.fa-trash:hover {
+    color : #f87171 !important;   
+}
+
+.highlighted {
+    background-color: rgba(180,180,180,0.05);
+    border-radius: 10px;
+}
+
+.history li:hover {
+    background-color: #2f2f2f;  
+}
+
