@@ -1,6 +1,6 @@
 import "dotenv/config";
 
-const getOpenRouterApiResponse = async(message) => {
+const getOpenRouterApiResponse = async (message) => {
     const options = {
         method: "POST",
         headers: {
@@ -8,7 +8,7 @@ const getOpenRouterApiResponse = async(message) => {
             "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`
         },
         body: JSON.stringify({
-            model: "stealth/ox-alpha",
+            model: "z-ai/glm-5.3-flash",
             messages: [
                 {
                     role: "user",
@@ -19,7 +19,7 @@ const getOpenRouterApiResponse = async(message) => {
     };
 
     try {
-        const response = await fetch("https://openrouter.ai/api/v1/chat/completions",options);
+        const response = await fetch("https://openrouter.ai/api/v1/chat/completions", options);
         const data = await response.json();
         return data.choices[0].message.content;
     } catch (err) {
