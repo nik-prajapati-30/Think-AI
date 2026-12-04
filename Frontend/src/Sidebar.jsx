@@ -6,11 +6,17 @@ import { v1 as uuidv1 } from "uuid";
 
 function Sidebar() {
 
-    const {allThreads, setAllThreads, currThreadId,setNewChat, setPrompt, setReply, setCurrThreadId, setPrevChats} = useContext(MyContext);
+    const {allThreads, setAllThreads, currThreadId,setNewChat, setPrompt, setReply, setCurrThreadId, setPrevChats, token, user, logout} = useContext(MyContext);
 
     const getAllThread = async () => {
         try {
-            const response = await fetch("http://localhost:8080/api/thread");
+            const response = await fetch("http://localhost:8080/api/thread", {
+                headers: { "Authorization": `Bearer ${token}` }
+            });
+            if (response.status === 401) {
+                logout();
+                return;
+            }
             const res = await response.json();
             const filterData = res.map(thread => ({threadId: thread.threadId, title: thread.title}));
             console.log(filterData);
@@ -34,7 +40,9 @@ function Sidebar() {
 
     const changeThread =  async(newThreadId) => {
         try {
-            const response = await fetch(`http://localhost:8080/api/thread/${newThreadId}`);
+            const response = await fetch(`http://localhost:8080/api/thread/${newThreadId}`, {
+                headers: { "Authorization": `Bearer ${token}` }
+            });
             const res = await response.json();
             setPrevChats(res);
             setCurrThreadId(newThreadId);
@@ -47,7 +55,10 @@ function Sidebar() {
 
     const deleteThread = async(threadId) => {
         try {
-            const response = await fetch(`http://localhost:8080/api/thread/${threadId}`, {method: "DELETE"});
+            const response = await fetch(`http://localhost:8080/api/thread/${threadId}`, {
+                method: "DELETE",
+                headers: { "Authorization": `Bearer ${token}` }
+            });
             const res = await response.json();
             console.log(res);
             setAllThreads((prev) => prev.filter(thread => thread.threadId !== threadId));
@@ -89,6 +100,10 @@ function Sidebar() {
             </ul>
 
             <div className="sign">
+                {user && <p className="user-email">{user.name || user.email}</p>}
+                <button type="button" className="logout-btn" onClick={logout}>
+                    <i className="fa-solid fa-right-from-bracket"></i> Log out
+                </button>
                 <p>@2026 ThinkAI</p>
             </div>
         </section>

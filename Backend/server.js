@@ -3,6 +3,7 @@ import "dotenv/config";
 import cors from "cors";
 import mongoose from "mongoose";
 import chatRoutes from "./routes/chat.js";
+import authRoutes from "./routes/auth.js";
 
 const app = express();
 const PORT = 8080;
@@ -12,6 +13,7 @@ console.log(process.env.OPENROUTER_API_KEY ? "API key loaded" : "API key missing
 app.use(cors());
 app.use(express.json());
 
+app.use("/api/auth", authRoutes);
 app.use("/api", chatRoutes);
 
 app.listen(PORT, () => {

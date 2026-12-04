@@ -1,6 +1,7 @@
 import express from "express";
 import Thread from "../models/Thread.js";
 import getOpenRouterApiResponse from "../utils/openrouterai.js";
+import authMiddleware from "../middleware/auth.js";
 
 const router = express.Router();
 
@@ -20,9 +21,9 @@ router.post("/test", async (req, res) => {
     }
 })
 
-router.get("/thread", async (req, res) => {
+router.get("/thread", authMiddleware, async (req, res) => {
     try {
-        const threads = await Thread.find().sort({ updatedAt: -1 });
+        const threads = await Thread.find({ userId: req.userId }).sort({ updatedAt: -1 });
         res.json(threads);
     } catch (err) {
         console.error("Error fetching threads:", err);
@@ -30,12 +31,12 @@ router.get("/thread", async (req, res) => {
     }
 })
 
-router.get("/thread/:threadId", async (req, res) => {
+router.get("/thread/:threadId", authMiddleware, async (req, res) => {
     const { threadId } = req.params;
     try {
-        const thread = await Thread.findOne({ threadId });
-        if (!threadId) {
-            res.status(404).json({ error: "Thread not found" })
+        const thread = await Thread.findOne({ threadId, userId: req.userId });
+        if (!thread) {
+            return res.status(404).json({ error: "Thread not found" });
         }
         res.json(thread.messages);
     } catch (err) {
@@ -44,13 +45,13 @@ router.get("/thread/:threadId", async (req, res) => {
     }
 })
 
-router.delete("/thread/:threadId", async (req, res) => {
+router.delete("/thread/:threadId", authMiddleware, async (req, res) => {
     const { threadId } = req.params;
     try {
-        const deletedThread = await Thread.findOneAndDelete({ threadId })
+        const deletedThread = await Thread.findOneAndDelete({ threadId, userId: req.userId });
 
         if (!deletedThread) {
-            res.status(404).json({ error: "Thread not found" })
+            return res.status(404).json({ error: "Thread not found" });
         }
         res.status(200).json({ message: "Thread deleted successfully" });
     } catch (err) {
@@ -60,7 +61,7 @@ router.delete("/thread/:threadId", async (req, res) => {
 });
 
 
-router.post("/chat", async (req, res) => {
+router.post("/chat", authMiddleware, async (req, res) => {
     const { threadId, message } = req.body;
 
     if (!threadId || !message) {
@@ -68,10 +69,11 @@ router.post("/chat", async (req, res) => {
     }
 
     try {
-        let thread = await Thread.findOne({ threadId });
+        let thread = await Thread.findOne({ threadId, userId: req.userId });
         if (!thread) {
             //Create new thread in db
             thread = new Thread({
+                userId: req.userId,
                 threadId,
                 title: message,
                 messages: [{ role: "user", content: message }]

@@ -103,6 +103,37 @@ button span {
     border-top: solid 0.25px rgba(255, 255, 255, 0.5);
 }
 
+.user-email {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #b4b4b4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background-color: transparent;
+    color: #ececec;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.logout-btn:hover {
+    background-color: rgba(248, 113, 113, 0.15);
+    border-color: #f87171;
+    color: #fca5a5;
+}
+
 .fa-trash {
     opacity: 0;
     margin-left:12px;
